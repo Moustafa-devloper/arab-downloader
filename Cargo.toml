@@ -1,0 +1,24 @@
+[package]
+name = "arab-downloader"
+version = "0.1.0"
+edition = "2021"
+description = "Arabic-first video downloader CLI (Rust core, yt-dlp backend) — أداة تحميل فيديو بواجهة عربية"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/Moustafa-devloper/arab-downloader"
+keywords = ["downloader", "video", "arabic", "cli", "yt-dlp"]
+categories = ["command-line-utilities", "multimedia"]
+
+[[bin]]
+name = "arab-dl"
+path = "src/main.rs"
+
+# Zero external dependencies on purpose: the binary builds offline,
+# starts instantly, and ships as a single small file.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

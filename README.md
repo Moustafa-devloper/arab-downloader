@@ -32,7 +32,7 @@
 
 | | |
 |---|---|
-| 🌍 **عربي أولًا** | واجهة عربية كاملة في الطرفية والتطبيق، مع `--lang en` للإنجليزية |
+| 🌍 **عربي أولًا** | واجهة عربية/إنجليزية بتبديل فوري في التطبيق (RTL/LTR، تُحفظ اللغة) و`--lang en` في الطرفية |
 | ⚡ **نواة Rust** | صفر مكتبات خارجية — بيناري واحد ~400KB، يبني حتى بلا إنترنت ويبدأ فورًا |
 | 🎞️ **كل الجودات** | `best` / 1080 / 720 / 480 / 360، أو صوت **MP3** فقط |
 | 📝 **ترجمة مصاحبة** | عربية أو إنجليزية بصيغة SRT جاهزة للمشغلات |
@@ -87,14 +87,16 @@ arab-dl <رابط> -- --write-thumbnail        # أي خيار yt-dlp إضافي
 ### 🖥️ الواجهة الرسومية
 
 ```bash
-python3 python/arab_downloader.py          # التطبيق
+python3 python/arab_downloader.py          # التطبيق (زر العربية/English في الأعلى)
+python3 python/arab_downloader.py --lang en  # English GUI
 python3 python/arab_downloader.py -q 480 <رابط>   # أو من الطرفية عبر Python
 ```
 
 <div align="center">
 <img src="docs/screenshot.png" alt="واجهة نزّلها الداكنة بالعربية" width="720">
 <br>
-<sub>الواجهة الداكنة: تخطيط عربي RTL، أيقونات أصلية، شريط تقدّم حي وسجل ملوّن</sub>
+<sub>الواجهة الداكنة v0.3: عربي RTL / English LTR بتبديل فوري</sub>
+<br><img src="docs/screenshot-en.png" alt="English GUI" width="720">
 </div>
 
 ## 🏗️ البنية
@@ -148,7 +150,7 @@ plus a **Python desktop GUI**, both driving [yt-dlp](https://github.com/yt-dlp/y
 
 **Features:** quality presets (`best`/1080/720/480/360), MP3 audio
 extraction, Arabic/English subtitles (SRT), playlists, batch files,
-thumbnails, embedded metadata, dark GUI with icons and a live log,
+thumbnails, embedded metadata, dark bilingual GUI (instant Arabic/English toggle, RTL/LTR mirroring, persisted language) with icons and a live log,
 URL validation, shell-free execution, and full yt-dlp option
 passthrough after `--`.
 
@@ -160,7 +162,8 @@ cargo build --release                 # target/release/arab-dl
 
 ./target/release/arab-dl --lang en -q 720 <url>
 ./target/release/arab-dl -a <url>     # MP3 only
-python3 python/arab_downloader.py     # desktop GUI
+python3 python/arab_downloader.py     # desktop GUI (Arabic/English toggle)
+python3 python/arab_downloader.py --lang en  # English GUI
 cargo test                            # 7 unit tests
 ```
 
